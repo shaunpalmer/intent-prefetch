@@ -8,11 +8,26 @@ Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Prefetches internal pages a visitor is likely to click next, so navigation feels instant. Vanilla JS, no libraries, no tracking.
+Instant navigation: warms internal links on hover or tap, and never prerenders — so analytics stay honest.
 
 == Description ==
 
 Intent Prefetch improves perceived WordPress navigation speed by warming the browser cache for same-origin internal links when the visitor shows intent to click them — hovering over a link, or tapping one on touch devices — without fetching the entire site up front.
+
+= Why not prerender? =
+
+The two most-downloaded plugins in this space **prerender**: they load the next page in a hidden tab, which runs its scripts. That fires your analytics for a visit the visitor never made — inflated pageviews, phantom conversions, and a session that never happened.
+
+Intent Prefetch only ever **warms the browser cache**. It never prerenders, never executes the fetched page's scripts, and never follows a redirect. The visit is counted when — and only if — the visitor actually arrives.
+
+That is a tested property, not a slogan: the plugin's own tests assert that no prerender hint and no speculation rule is ever emitted.
+
+= What it does not do =
+
+* No prerendering, no hidden tabs, no speculation rules.
+* No tracking, no telemetry, no external requests.
+* No admin nags, no upsell, no "powered by" link on your site.
+* No page-builder-specific code — it listens on the document and works with any theme.
 
 Why this plugin is different:
 
@@ -62,7 +77,12 @@ WordPress 6.8 added a speculative loading API that prerenders or prefetches link
 
 Add data-intent-prefetch="off" to that link (or to a parent container) and it will never be prefetched.
 
-== Changelog ==
+=== Screenshots ==
+
+1. Settings → Intent Prefetch: the switch, the hover delay, the concurrency cap, touch handling, and Save-Data / slow-network respect.
+2. URL and path exclusions — your own fragments, on top of the core exclusions that are always enforced (wp-admin, wp-login.php, wp-json, feeds, and state-changing query parameters).
+
+= Changelog ==
 
 = 1.0.1 =
 * Security: never prefetch URLs carrying state-changing query parameters (action, add-to-cart, nonce, rest_route, etc.).

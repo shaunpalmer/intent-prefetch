@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Intent Prefetch
- * Description:       Prefetches same-origin WordPress pages a visitor is likely to click next (hover or touch intent), so navigation feels instant. Lightweight vanilla JavaScript, no libraries, no tracking.
+ * Description:       Warms internal links on hover or tap so the next page opens instantly. Never prerenders — so analytics never record a visit that did not happen. Vanilla JavaScript, no libraries, no tracking.
  * Version:           1.0.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
