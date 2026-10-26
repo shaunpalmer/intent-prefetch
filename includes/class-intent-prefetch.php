@@ -47,11 +47,9 @@ class Intent_Prefetch {
 	 * @return void
 	 */
 	public function load_textdomain(): void {
-		load_plugin_textdomain(
-			'intent-prefetch',
-			false,
-			dirname( plugin_basename( __FILE__ ), 2 ) . '/languages'
-		);
+		// WordPress.org loads translations for a hosted plugin automatically;
+		// load_plugin_textdomain has been discouraged since WP 4.6. Kept as a
+		// no-op so the hook registration elsewhere needs no change.
 	}
 
 	/**

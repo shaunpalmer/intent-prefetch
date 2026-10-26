@@ -3,11 +3,12 @@ Contributors: shaunpalmer
 Tags: prefetch, performance, speed, navigation, hover
 Requires at least: 6.3
 Requires PHP: 7.4
+Tested up to: 7.1
 Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Prefetches internal pages a visitor is likely to click next (hover / touch intent), so navigation feels instant. Lightweight vanilla JavaScript, no libraries, no tracking.
+Prefetches internal pages a visitor is likely to click next, so navigation feels instant. Vanilla JS, no libraries, no tracking.
 
 == Description ==
 
@@ -52,6 +53,10 @@ No. Every network operation is silent and best-effort; navigation itself is neve
 = Does it send data anywhere? =
 
 No. The only network activity is the visitor's own browser fetching same-origin URLs they chose to hover. There is no telemetry, no remote code execution, and no dynamic PHP.
+
+= How is this different from WordPress's built-in speculative loading? =
+
+WordPress 6.8 added a speculative loading API that prerenders or prefetches links according to a conservative ruleset. Intent Prefetch is a lighter, intent-driven alternative: it warms the cache only for a link the visitor actually hovers or touches, with a configurable delay, a concurrency cap, Save-Data and slow-network respect, and per-link opt-out via `data-intent-prefetch="off"`. If you already run core speculative loading, both can coexist — this plugin never prerenders and never runs the fetched page's scripts.
 
 = How do I exclude a single link? =
 
