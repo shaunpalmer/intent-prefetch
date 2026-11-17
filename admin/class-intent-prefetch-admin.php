@@ -47,8 +47,8 @@ class Intent_Prefetch_Admin {
 	 */
 	public function add_menu(): void {
 		add_options_page(
-			__( 'Intent Prefetch', 'intent-prefetch' ),
-			__( 'Intent Prefetch', 'intent-prefetch' ),
+			__( 'SP Intent Prefetch', 'sp-intent-prefetch' ),
+			__( 'SP Intent Prefetch', 'sp-intent-prefetch' ),
 			'manage_options',
 			self::SLUG,
 			array( $this, 'render_page' )
@@ -74,14 +74,14 @@ class Intent_Prefetch_Admin {
 
 		add_settings_section(
 			'intent_prefetch_main',
-			__( 'Prefetch behaviour', 'intent-prefetch' ),
+			__( 'Prefetch behaviour', 'sp-intent-prefetch' ),
 			array( $this, 'render_section_intro' ),
 			self::SLUG
 		);
 
 		add_settings_field(
 			'intent_prefetch_enabled',
-			__( 'Enable prefetching', 'intent-prefetch' ),
+			__( 'Enable prefetching', 'sp-intent-prefetch' ),
 			array( $this, 'render_enabled' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -89,7 +89,7 @@ class Intent_Prefetch_Admin {
 
 		add_settings_field(
 			'intent_prefetch_delay',
-			__( 'Intent delay (ms)', 'intent-prefetch' ),
+			__( 'Intent delay (ms)', 'sp-intent-prefetch' ),
 			array( $this, 'render_delay' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -97,7 +97,7 @@ class Intent_Prefetch_Admin {
 
 		add_settings_field(
 			'intent_prefetch_concurrency',
-			__( 'Max concurrent prefetches', 'intent-prefetch' ),
+			__( 'Max concurrent prefetches', 'sp-intent-prefetch' ),
 			array( $this, 'render_concurrency' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -105,7 +105,7 @@ class Intent_Prefetch_Admin {
 
 		add_settings_field(
 			'intent_prefetch_mobile',
-			__( 'Prefetch on mobile / touch', 'intent-prefetch' ),
+			__( 'Prefetch on mobile / touch', 'sp-intent-prefetch' ),
 			array( $this, 'render_mobile' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -113,7 +113,7 @@ class Intent_Prefetch_Admin {
 
 		add_settings_field(
 			'intent_prefetch_save_data',
-			__( 'Respect Save-Data', 'intent-prefetch' ),
+			__( 'Respect Save-Data', 'sp-intent-prefetch' ),
 			array( $this, 'render_save_data' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -121,7 +121,7 @@ class Intent_Prefetch_Admin {
 
 		add_settings_field(
 			'intent_prefetch_slow_network',
-			__( 'Skip slow networks', 'intent-prefetch' ),
+			__( 'Skip slow networks', 'sp-intent-prefetch' ),
 			array( $this, 'render_slow_network' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -129,7 +129,7 @@ class Intent_Prefetch_Admin {
 
 		add_settings_field(
 			'intent_prefetch_exclusions',
-			__( 'URL / path exclusions', 'intent-prefetch' ),
+			__( 'URL / path exclusions', 'sp-intent-prefetch' ),
 			array( $this, 'render_exclusions' ),
 			self::SLUG,
 			'intent_prefetch_main'
@@ -143,7 +143,7 @@ class Intent_Prefetch_Admin {
 	 */
 	public function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'intent-prefetch' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'sp-intent-prefetch' ) );
 		}
 
 		require INTENT_PREFETCH_PATH . 'admin/views/settings-page.php';
@@ -157,8 +157,8 @@ class Intent_Prefetch_Admin {
 	public function render_section_intro(): void {
 		echo '<p>';
 		esc_html_e(
-			'Intent Prefetch warms the browser cache for internal pages a visitor is about to open. It never touches external sites, never runs the fetched page\'s scripts, and never sends data anywhere.',
-			'intent-prefetch'
+			'SP Intent Prefetch warms the browser cache for internal pages a visitor is about to open. It never touches external sites, never runs the fetched page\'s scripts, and never sends data anywhere.',
+			'sp-intent-prefetch'
 		);
 		echo '</p>';
 	}
@@ -174,7 +174,7 @@ class Intent_Prefetch_Admin {
 			'<label><input type="checkbox" name="%1$s[enabled]" value="1" %2$s /> %3$s</label>',
 			esc_attr( Intent_Prefetch::OPTION ),
 			checked( ! empty( $settings['enabled'] ), true, false ),
-			esc_html__( 'Prefetch internal links when the visitor shows intent (hover or tap).', 'intent-prefetch' )
+			esc_html__( 'Prefetch internal links when the visitor shows intent (hover or tap).', 'sp-intent-prefetch' )
 		);
 	}
 
@@ -193,7 +193,7 @@ class Intent_Prefetch_Admin {
 		echo '<p class="description">';
 		esc_html_e(
 			'Milliseconds the pointer must stay on a link before the prefetch starts. 0 prefetches as soon as the link is entered; higher values are more conservative.',
-			'intent-prefetch'
+			'sp-intent-prefetch'
 		);
 		echo '</p>';
 	}
@@ -213,7 +213,7 @@ class Intent_Prefetch_Admin {
 		echo '<p class="description">';
 		esc_html_e(
 			'Maximum simultaneous prefetch requests. When the cap is reached, the newest hovered link is remembered and started as soon as a slot frees (never more than one waiting).',
-			'intent-prefetch'
+			'sp-intent-prefetch'
 		);
 		echo '</p>';
 	}
@@ -229,7 +229,7 @@ class Intent_Prefetch_Admin {
 			'<label><input type="checkbox" name="%1$s[mobile_enabled]" value="1" %2$s /> %3$s</label>',
 			esc_attr( Intent_Prefetch::OPTION ),
 			checked( ! empty( $settings['mobile_enabled'] ), true, false ),
-			esc_html__( 'Allow prefetch on touch devices (fires on pointerdown/touch, since there is no hover).', 'intent-prefetch' )
+			esc_html__( 'Allow prefetch on touch devices (fires on pointerdown/touch, since there is no hover).', 'sp-intent-prefetch' )
 		);
 	}
 
@@ -244,7 +244,7 @@ class Intent_Prefetch_Admin {
 			'<label><input type="checkbox" name="%1$s[respect_save_data]" value="1" %2$s /> %3$s</label>',
 			esc_attr( Intent_Prefetch::OPTION ),
 			checked( ! empty( $settings['respect_save_data'] ), true, false ),
-			esc_html__( 'Never prefetch when the browser reports Save-Data mode.', 'intent-prefetch' )
+			esc_html__( 'Never prefetch when the browser reports Save-Data mode.', 'sp-intent-prefetch' )
 		);
 	}
 
@@ -259,7 +259,7 @@ class Intent_Prefetch_Admin {
 			'<label><input type="checkbox" name="%1$s[skip_slow_network]" value="1" %2$s /> %3$s</label>',
 			esc_attr( Intent_Prefetch::OPTION ),
 			checked( ! empty( $settings['skip_slow_network'] ), true, false ),
-			esc_html__( 'Never prefetch when the connection reports slow-2g or 2g.', 'intent-prefetch' )
+			esc_html__( 'Never prefetch when the connection reports slow-2g or 2g.', 'sp-intent-prefetch' )
 		);
 	}
 
@@ -281,13 +281,13 @@ class Intent_Prefetch_Admin {
 		echo '<p class="description">';
 		esc_html_e(
 			'One URL fragment or path per line. Any link whose address contains one of these is never prefetched (case-insensitive). Core exclusions such as wp-admin, wp-login.php, logout, wp-json and feeds are always enforced.',
-			'intent-prefetch'
+			'sp-intent-prefetch'
 		);
 		echo '</p>';
 		echo '<p class="description">';
 		esc_html_e(
 			'Example: /cart/ or ?add-to-cart= or /member/',
-			'intent-prefetch'
+			'sp-intent-prefetch'
 		);
 		echo '</p>';
 	}
@@ -400,7 +400,7 @@ class Intent_Prefetch_Admin {
 			sprintf(
 				'<a href="%1$s">%2$s</a>',
 				esc_url( $url ),
-				esc_html__( 'Settings', 'intent-prefetch' )
+				esc_html__( 'Settings', 'sp-intent-prefetch' )
 			)
 		);
 

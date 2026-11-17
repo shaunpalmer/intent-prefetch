@@ -1,4 +1,4 @@
-=== Intent Prefetch ===
+=== SP Intent Prefetch ===
 Contributors: shaunpalmer
 Tags: prefetch, performance, speed, navigation, hover
 Requires at least: 6.3
