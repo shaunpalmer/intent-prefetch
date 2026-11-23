@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       PS Intent Prefetch
+ * Plugin Name:       Project Studios Intent Prefetch
  * Description:       Warms internal links on hover or tap so the next page opens instantly. Never prerenders — so analytics never record a visit that did not happen. Vanilla JavaScript, no libraries, no tracking.
  * Version:           1.0.1
  * Requires at least: 6.3
@@ -8,7 +8,7 @@
  * Author:            Shaun Palmer
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       ps-intent-prefetch
+ * Text Domain:       projectstudios-intent-prefetch
  * Domain Path:       /languages
  *
  * @package Intent_Prefetch

@@ -1,4 +1,4 @@
-=== PS Intent Prefetch ===
+=== Project Studios Intent Prefetch ===
 Contributors: shaunpalmer
 Tags: prefetch, performance, speed, navigation, hover
 Requires at least: 6.3
@@ -12,13 +12,13 @@ Instant navigation: warms internal links on hover or tap, and never prerenders �
 
 == Description ==
 
-Intent Prefetch improves perceived WordPress navigation speed by warming the browser cache for same-origin internal links when the visitor shows intent to click them — hovering over a link, or tapping one on touch devices — without fetching the entire site up front.
+Project Studios Intent Prefetch improves perceived WordPress navigation speed by warming the browser cache for same-origin internal links when the visitor shows intent to click them — hovering over a link, or tapping one on touch devices — without fetching the entire site up front.
 
 = Why not prerender? =
 
 The two most-downloaded plugins in this space **prerender**: they load the next page in a hidden tab, which runs its scripts. That fires your analytics for a visit the visitor never made — inflated pageviews, phantom conversions, and a session that never happened.
 
-Intent Prefetch only ever **warms the browser cache**. It never prerenders, never executes the fetched page's scripts, and never follows a redirect. The visit is counted when — and only if — the visitor actually arrives.
+Project Studios Intent Prefetch only ever **warms the browser cache**. It never prerenders, never executes the fetched page's scripts, and never follows a redirect. The visit is counted when — and only if — the visitor actually arrives.
 
 That is a tested property, not a slogan: the plugin's own tests assert that no prerender hint and no speculation rule is ever emitted.
 
@@ -50,9 +50,9 @@ What is skipped automatically:
 
 == Installation ==
 
-1. Upload the intent-prefetch folder to /wp-content/plugins/, or install the zip via Plugins → Add New → Upload Plugin.
+1. Upload the projectstudios-intent-prefetch folder to /wp-content/plugins/, or install the zip via Plugins → Add New → Upload Plugin.
 2. Activate the plugin through the Plugins screen.
-3. Go to Settings → Intent Prefetch and adjust behaviour (optional — sensible defaults are already active).
+3. Go to Settings → Project Studios Intent Prefetch and adjust behaviour (optional — sensible defaults are already active).
 4. Open a public page, hover an internal link, and watch the Network tab: one prefetch appears after the configured delay.
 
 == Frequently Asked Questions ==
@@ -71,7 +71,7 @@ No. The only network activity is the visitor's own browser fetching same-origin 
 
 = How is this different from WordPress's built-in speculative loading? =
 
-WordPress 6.8 added a speculative loading API that prerenders or prefetches links according to a conservative ruleset. Intent Prefetch is a lighter, intent-driven alternative: it warms the cache only for a link the visitor actually hovers or touches, with a configurable delay, a concurrency cap, Save-Data and slow-network respect, and per-link opt-out via `data-intent-prefetch="off"`. If you already run core speculative loading, both can coexist — this plugin never prerenders and never runs the fetched page's scripts.
+WordPress 6.8 added a speculative loading API that prerenders or prefetches links according to a conservative ruleset. Project Studios Intent Prefetch is a lighter, intent-driven alternative: it warms the cache only for a link the visitor actually hovers or touches, with a configurable delay, a concurrency cap, Save-Data and slow-network respect, and per-link opt-out via `data-intent-prefetch="off"`. If you already run core speculative loading, both can coexist — this plugin never prerenders and never runs the fetched page's scripts.
 
 = How do I exclude a single link? =
 
@@ -79,7 +79,7 @@ Add data-intent-prefetch="off" to that link (or to a parent container) and it wi
 
 === Screenshots ==
 
-1. Settings → Intent Prefetch: the switch, the hover delay, the concurrency cap, touch handling, and Save-Data / slow-network respect.
+1. Settings → Project Studios Intent Prefetch: the switch, the hover delay, the concurrency cap, touch handling, and Save-Data / slow-network respect.
 2. URL and path exclusions — your own fragments, on top of the core exclusions that are always enforced (wp-admin, wp-login.php, wp-json, feeds, and state-changing query parameters).
 
 = Changelog ==
