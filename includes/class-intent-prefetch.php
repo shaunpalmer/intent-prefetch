@@ -59,7 +59,7 @@ class Intent_Prefetch {
 	 */
 	public static function defaults(): array {
 		return array(
-			'version'           => 1,
+			'version'           => 1,     // OPTION SCHEMA version, not the plugin version (1.1.0).
 			'enabled'           => true,
 			'delay'             => 100,   // ms of hover before prefetch.
 			'max_concurrent'    => 2,     // simultaneous prefetch requests.

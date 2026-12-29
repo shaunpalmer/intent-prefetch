@@ -544,9 +544,10 @@ class Intent_Prefetch_Admin {
 		);
 
 		foreach ( $posts as $p ) {
-			$ids = array();
-			if ( has_post_thumbnail( $p ) ) {
-				$ids[] = (int) get_post_thumbnail_id( $p );
+			$ids       = array();
+			$thumb_id  = has_post_thumbnail( $p ) ? (int) get_post_thumbnail_id( $p ) : 0;
+			if ( $thumb_id ) {
+				$ids[] = $thumb_id;
 			}
 			if ( preg_match_all( '/wp-image-([0-9]+)/', (string) $p->post_content, $m ) ) {
 				$ids = array_merge( $ids, array_map( 'intval', $m[1] ) );
@@ -579,8 +580,8 @@ class Intent_Prefetch_Admin {
 					'id'      => (int) $id,
 					'url'     => $url,
 					'size'    => $size,
-					'verdict' => $this->verdict_for( $url ),
-					'where'   => ( has_post_thumbnail( $p ) && (int) get_post_thumbnail_id( $p ) === (int) $id ? __( 'Featured image', 'projectstudios-intent-prefetch' ) : __( 'In content', 'projectstudios-intent-prefetch' ) ) . ' — ' . get_the_title( $p ),
+					'verdict' => $this->verdict_for( (int) $id ),
+					'where'   => ( $thumb_id === (int) $id ? __( 'Featured image', 'projectstudios-intent-prefetch' ) : __( 'In content', 'projectstudios-intent-prefetch' ) ) . ' — ' . get_the_title( $p ),
 				);
 			}
 		}
@@ -596,10 +597,10 @@ class Intent_Prefetch_Admin {
 	 * @param string $url Image URL.
 	 * @return string
 	 */
-	private function verdict_for( string $url ): string {
+	private function verdict_for( int $id ): string {
 		$verdicts = get_transient( 'intent_prefetch_image_verdicts' );
-		if ( is_array( $verdicts ) && isset( $verdicts[ $url ] ) ) {
-			return (string) $verdicts[ $url ];
+		if ( is_array( $verdicts ) && isset( $verdicts[ $id ] ) ) {
+			return (string) $verdicts[ $id ];
 		}
 		return __( 'not checked yet — press Refresh this list', 'projectstudios-intent-prefetch' );
 	}
@@ -615,10 +616,10 @@ class Intent_Prefetch_Admin {
 		$verdicts   = array();
 		$checked    = 0;
 		foreach ( $candidates as $c ) {
-			if ( $checked >= 10 ) {
-				break;
+			if ( $checked >= 5 ) {
+				break; // Intentional synchronous cap: at most 5 checks, 1 s each (~5 s worst case).
 			}
-			$verdicts[ $c['url'] ] = $this->cache_verdict( $c['url'] );
+			$verdicts[ (int) $c['id'] ] = $this->cache_verdict( $c['url'] );
 			$checked++;
 		}
 		set_transient( 'intent_prefetch_image_verdicts', $verdicts, 12 * HOUR_IN_SECONDS );
@@ -631,7 +632,7 @@ class Intent_Prefetch_Admin {
 	 * @return string
 	 */
 	private function cache_verdict( string $url ): string {
-		$res = wp_remote_head( $url, array( 'timeout' => 2, 'redirection' => 2 ) );
+		$res = wp_remote_head( $url, array( 'timeout' => 1, 'redirection' => 2 ) );
 		if ( is_wp_error( $res ) ) {
 			return __( 'unknown — the check could not reach the server', 'projectstudios-intent-prefetch' );
 		}
