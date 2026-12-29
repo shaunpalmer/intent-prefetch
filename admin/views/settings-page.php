@@ -18,6 +18,9 @@ defined( 'ABSPATH' ) || exit;
 		<?php
 		settings_fields( Intent_Prefetch_Admin::GROUP );
 		do_settings_sections( Intent_Prefetch_Admin::SLUG );
+		// The "Images that can be cached" box lives inside the form so its
+		// include checkboxes are submitted with the rest of the settings.
+		$this->render_images_box();
 		submit_button( __( 'Save Settings', 'projectstudios-intent-prefetch' ) );
 		?>
 	</form>

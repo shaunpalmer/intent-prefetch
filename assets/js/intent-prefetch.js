@@ -47,6 +47,13 @@
 	var RESPECT_SAVE_DATA = toBool(config.respectSaveData);
 	var SKIP_SLOW_NETWORK = toBool(config.skipSlowNetwork);
 	var MOBILE_ENABLED = toBool(config.mobileEnabled);
+	var IMAGES_ENABLED = toBool(config.imagesEnabled);
+	var IMAGES_MAX = Math.max(1, Math.min(5, toInt(config.imagesMax, 3)));
+	var IMAGES_BYTES = Math.max(0, Math.min(2000, toInt(config.imagesBytes, 300)));
+	var rawImageInclude = config.imagesInclude || [];
+	var IMAGES_INCLUDE = (Array.isArray(rawImageInclude) ? rawImageInclude : Object.keys(rawImageInclude).map(function (key) { return rawImageInclude[key]; }))
+		.map(function (item) { return String(item).toLowerCase(); })
+		.filter(function (item) { return item.length > 0; });
 
 	var rawExclusions = config.exclusions || [];
 	var EXCLUSIONS = (Array.isArray(rawExclusions) ? rawExclusions : Object.keys(rawExclusions).map(function (key) { return rawExclusions[key]; }))
@@ -309,13 +316,155 @@
 			.then(function (response) {
 				if (response && response.ok) {
 					// Consume the body so the browser stores the response in its
-					// HTTP cache. The body is discarded — never evaluated.
-					return response.blob().then(function () { return null; });
+					// HTTP cache. The body is read as text and never evaluated;
+					// with image prefetch on, it is parsed for the page's images.
+					return response.text().then(function (html) {
+						if (IMAGES_ENABLED) {
+							prefetchImages(html, url);
+						}
+						return null;
+					});
 				}
 				return null;
 			})
 			.catch(function () { /* Network errors are expected; stay silent. */ })
 			.then(releaseSlot);
+	}
+
+	/* ------------------------------------------------------------------ *
+	 * Image prefetch (opt-in; default off).                                *
+	 * ------------------------------------------------------------------ */
+
+	function reducedDataRequested() {
+		try {
+			return !!(window.matchMedia && window.matchMedia('(prefers-reduced-data: reduce)').matches);
+		} catch (err) {
+			return false;
+		}
+	}
+
+	function imageBaseName(pathname) {
+		var name = String(pathname || '').split('/').pop() || '';
+		return name.toLowerCase().replace(/-[0-9]+x[0-9]+(\.[a-z0-9]+)$/i, '$1');
+	}
+
+	function isSameOrigin(url) {
+		try {
+			return new URL(url, window.location.href).origin === window.location.origin;
+		} catch (err) {
+			return false;
+		}
+	}
+
+	function pickSrcset(srcset) {
+		var parts = String(srcset || '').split(',');
+		var candidates = [];
+		for (var i = 0; i < parts.length; i++) {
+			var bits = parts[i].trim().split(/\s+/);
+			var w = /^([0-9]+)w$/.test(bits[1] || '') ? parseInt(bits[1], 10) : 0;
+			if (bits[0] && w > 0) {
+				candidates.push({ url: bits[0], w: w });
+			}
+		}
+		if (!candidates.length) {
+			return '';
+		}
+		var need = (window.innerWidth || 0) * (window.devicePixelRatio || 1);
+		var best = candidates[0];
+		for (var j = 0; j < candidates.length; j++) {
+			if (candidates[j].w >= need) {
+				best = candidates[j];
+				break;
+			}
+			best = candidates[j];
+		}
+		return best.url;
+	}
+
+	function prefetchImages(html, pageUrl) {
+		if (!html || typeof DOMParser === 'undefined') {
+			return;
+		}
+		if (networkBlocked() || reducedDataRequested()) {
+			return;
+		}
+		var doc;
+		try {
+			doc = new DOMParser().parseFromString(html, 'text/html');
+		} catch (err) {
+			return;
+		}
+		if (!doc || !doc.querySelectorAll) {
+			return;
+		}
+
+		var wanted = [];
+		function consider(raw) {
+			if (wanted.length >= IMAGES_MAX || !raw) {
+				return;
+			}
+			var abs;
+			try {
+				abs = new URL(raw, pageUrl).href.split('#')[0];
+			} catch (err) {
+				return;
+			}
+			if (!isSameOrigin(abs)) {
+				return;
+			}
+			if (/^data:/i.test(abs) || /\.svg(\?|$)/i.test(abs)) {
+				return;
+			}
+			if (IMAGES_INCLUDE.length && IMAGES_INCLUDE.indexOf(imageBaseName(new URL(abs).pathname)) === -1) {
+				return;
+			}
+			if (wanted.indexOf(abs) !== -1) {
+				return;
+			}
+			wanted.push(abs);
+		}
+
+		// The featured image hint first, then the first images in page order.
+		var og = doc.querySelector('meta[property="og:image"]');
+		if (og) {
+			consider(og.getAttribute('content'));
+		}
+		var imgs = doc.querySelectorAll('img');
+		for (var i = 0; i < imgs.length && wanted.length < IMAGES_MAX; i++) {
+			var img = imgs[i];
+			if (img.getAttribute && img.getAttribute('data-intent-prefetch') === 'off') {
+				continue;
+			}
+			consider(pickSrcset(img.getAttribute('srcset')) || img.getAttribute('src'));
+		}
+
+		for (var k = 0; k < wanted.length; k++) {
+			warmImage(wanted[k]);
+		}
+	}
+
+	function warmImage(url) {
+		if (requested[url]) {
+			return;
+		}
+		requested[url] = true;
+		var supported = false;
+		try {
+			var probe = document.createElement('link');
+			supported = !!(probe.relList && probe.relList.supports && probe.relList.supports('prefetch'));
+		} catch (err) {
+			supported = false;
+		}
+		if (supported) {
+			var link = document.createElement('link');
+			link.rel = 'prefetch';
+			link.as = 'image';
+			link.href = url;
+			document.head.appendChild(link);
+		} else {
+			var image = new Image();
+			image.src = url;
+		}
 	}
 
 	/* ------------------------------------------------------------------ *

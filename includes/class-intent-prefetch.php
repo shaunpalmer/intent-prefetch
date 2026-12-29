@@ -67,7 +67,37 @@ class Intent_Prefetch {
 			'skip_slow_network' => true,  // skip slow-2g/2g effectiveType.
 			'mobile_enabled'    => true,  // allow touch/pointerdown intent.
 			'exclusions'        => array(),
+			// Image prefetch: opt-in (it spends bandwidth) and capped.
+			'images_enabled'    => false,
+			'images_max'        => 3,
+			'images_bytes'      => 300,
+			'images_include'    => array(),
 		);
+	}
+
+	/**
+	 * Basenames of the attachment images the operator allowed, when a list was
+	 * chosen. An empty list means auto-discover from the target page.
+	 *
+	 * Size suffixes are stripped ("photo-1024x683.jpg" -> "photo.jpg") so the
+	 * match works across every srcset candidate of the same image.
+	 *
+	 * @param mixed $ids Attachment IDs.
+	 * @return string[]
+	 */
+	public static function included_image_basenames( $ids ): array {
+		$ids   = is_array( $ids ) ? $ids : array();
+		$names = array();
+		foreach ( $ids as $id ) {
+			$file = get_attached_file( absint( $id ) );
+			if ( $file ) {
+				$base = preg_replace( '/-[0-9]+x[0-9]+(\.[a-z0-9]+)$/i', '$1', basename( $file ) );
+				if ( $base ) {
+					$names[] = strtolower( $base );
+				}
+			}
+		}
+		return array_values( array_unique( $names ) );
 	}
 
 	/**
@@ -216,6 +246,10 @@ class Intent_Prefetch {
 			'mobileEnabled'     => (bool) $settings['mobile_enabled'],
 			'exclusions'        => self::get_exclusions(),
 			'siteOrigin'        => esc_url_raw( $home ),
+			'imagesEnabled'     => (bool) $settings['images_enabled'],
+			'imagesMax'         => $this->clamp_int( $settings['images_max'] ?? 3, 1, 5 ),
+			'imagesBytes'       => $this->clamp_int( $settings['images_bytes'] ?? 300, 0, 2000 ),
+			'imagesInclude'     => self::included_image_basenames( $settings['images_include'] ?? array() ),
 		);
 	}
 
