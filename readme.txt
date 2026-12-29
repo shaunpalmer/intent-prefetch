@@ -22,6 +22,10 @@ Project Studios Intent Prefetch only ever **warms the browser cache**. It never 
 
 That is a tested property, not a slogan: the plugin's own tests assert that no prerender hint and no speculation rule is ever emitted.
 
+= Opt-in image prefetch (1.1.0) =
+
+When switched on in Settings, hovering or tapping an internal link also warms up to three images from the next page — same-origin only, capped, and skipped on Save-Data, slow networks or prefers-reduced-data. It is **off by default**. **Settings → Project Studios Intent Prefetch → Images that can be cached** lists the candidate images of your newest posts and says, for each one, whether your server lets the browser cache it.
+
 = What it does not do =
 
 * No prerendering, no hidden tabs, no speculation rules.
