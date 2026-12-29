@@ -116,3 +116,21 @@ All go into `intent_prefetch_settings`, sanitised in the existing `sanitize_sett
 2. **Box scope:** recent 20 posts (spec) or all media library?
 3. **Per-image checkboxes, or a single on/off?** (spec has checkboxes; they are what makes it "a list of images that can be cached".)
 4. **Budget:** 3 images / 300 KB right, or different numbers?
+
+---
+
+## 10 · Labelling — required, because the default is off (Shaun, 2026-12-29)
+
+> ***"If you've got to set it to off, you have to have very good labelling in the words. I don't want a tiny print. I want it decent sized print — 12 or 14 px."***
+
+**A feature that is off by default must explain itself in words a person can read without leaning in.** The rules, and they are part of the definition of done:
+
+1. **No text below 14 px** in this box, its labels, or the toggle's description. **Body copy at 14 px minimum; none of the grey 11–12 px helper text WordPress defaults to.** *(12 px is the absolute floor for a secondary line — never the description of what the feature does.)*
+2. **The toggle says what off and on mean, in plain words, in its own label:**
+   - **Off** → *"Off — nothing extra is fetched. Hovering a link loads the page only."*
+   - **On** → *"On — hovering a link also fetches up to 3 images (about 300 KB) from the next page."*
+   **The number is in the label** — not "some images", the two caps that actually apply.
+3. **When it is off, the box still shows the list** — headed *"Image prefetch is OFF"* — with one line above the table: *"This is what would be cached if you turned it on."* **An empty box reads as broken; a box with a status line reads as switched off.**
+4. **The "Cacheable?" column carries its reason in words, not just a colour** — *"yes"*, *"no — the server sends no-store"*, *"no — no max-age"*, *"unknown"*. Colour is never the only signal.
+5. **No tiny print anywhere:** the caveat that a no-store image cannot be warmed is **normal body text at 14 px**, above the table, not a footnote.
+6. **Contrast:** body text meets WCAG AA (4.5:1) against the page background; the status line is not grey-on-grey.
