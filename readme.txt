@@ -4,7 +4,7 @@ Tags: prefetch, performance, speed, navigation, hover
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,12 @@ Add data-intent-prefetch="off" to that link (or to a parent container) and it wi
 2. URL and path exclusions — your own fragments, on top of the core exclusions that are always enforced (wp-admin, wp-login.php, wp-json, feeds, and state-changing query parameters).
 
 = Changelog ==
+
+= 1.1.0 =
+* New: opt-in image prefetch — hovering or tapping an internal link can warm up to three images (about 300 KB) from the next page, using <link rel="prefetch" as="image"> with a new Image() fallback.
+* New: Settings → Images that can be cached — lists candidate images from the newest posts, says whether the server lets each one be cached (Cache-Control), and lets you include or exclude each image. Off by default; nothing is fetched until it is switched on.
+* Respects Save-Data, slow networks and prefers-reduced-data; never cross-origin; never SVG or data: URLs; images can be excluded with data-intent-prefetch="off".
+* No new tables, no new endpoints, no analytics and no external calls on page load.
 
 = 1.0.1 =
 * Security: never prefetch URLs carrying state-changing query parameters (action, add-to-cart, nonce, rest_route, etc.).
