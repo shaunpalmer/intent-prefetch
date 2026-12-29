@@ -27,11 +27,11 @@ defined( 'ABSPATH' ) || exit;
 
 	<hr />
 
-	<h2><?php esc_html_e( 'Always enforced', 'projectstudios-intent-prefetch' ); ?></h2>
+	<h2><?php esc_html_e( 'What it warms — and what it leaves alone', 'projectstudios-intent-prefetch' ); ?></h2>
 	<p>
 		<?php
 		esc_html_e(
-			'These are built into the plugin and cannot be switched off from this page:',
+			'It warms one internal page per hovered or tapped link. Everything below is deliberately left alone, and these rules cannot be switched off from this page:',
 			'projectstudios-intent-prefetch'
 		);
 		?>
