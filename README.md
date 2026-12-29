@@ -7,6 +7,7 @@ Intent Prefetch watches for visitor intent on internal links — hovering over a
 - **PHP:** minimal, WordPress-native (enqueue + Settings APIs, nonces, capability checks).
 - **Front-end:** one vanilla JavaScript file. No jQuery, no libraries, no build step.
 - **No tracking, no telemetry, no hidden calls, no database tables, no core edits, no WooCommerce dependency.**
+- **Opt-in image prefetch (1.1.0):** when enabled, hovering an internal link also warms up to three of the next page's images (same-origin only, capped, respects Save-Data / slow networks). Off by default. Settings → Project Studios Intent Prefetch → **Images that can be cached** lists the candidates and whether the server lets each one be cached.
 
 ---
 
