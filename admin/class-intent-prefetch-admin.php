@@ -459,16 +459,13 @@ class Intent_Prefetch_Admin {
 		echo '<p style="font-size:14px;line-height:1.6;margin:0 0 8px;">';
 		printf(
 			/* translators: 1: max images, 2: max kilobytes */
-			esc_html__( 'OFF — nothing extra is fetched. Hovering a link loads the page only. ON — hovering a link also fetches up to %1$d images (about %2$d KB) from the next page.', 'projectstudios-intent-prefetch' ),
-			$max,
-			$bytes
+			esc_html__( 'OFF — nothing extra is fetched. Hovering a link loads the page only. ON — hovering a link also fetches up to %1$d images from the next page.', 'projectstudios-intent-prefetch' ),
+			$max
 		);
 		echo '</p>';
 		echo '<p style="font-size:14px;line-height:1.6;margin:0 0 8px;">';
 		echo esc_html__( 'Most images per link:', 'projectstudios-intent-prefetch' ) . ' ';
-		echo '<input type="number" name="' . $option . '[images_max]" value="' . $max . '" min="1" max="5" step="1" class="small-text" style="font-size:14px;" /> ';
-		echo esc_html__( 'KB per link:', 'projectstudios-intent-prefetch' ) . ' ';
-		echo '<input type="number" name="' . $option . '[images_bytes]" value="' . $bytes . '" min="0" max="2000" step="10" class="small-text" style="font-size:14px;" />';
+		echo '<input type="number" name="' . $option . '[images_max]" value="' . $max . '" min="1" max="5" step="1" class="small-text" style="font-size:14px;" />';
 		echo '</p>';
 	}
 

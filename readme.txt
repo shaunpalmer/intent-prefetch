@@ -85,7 +85,7 @@ Add data-intent-prefetch="off" to that link (or to a parent container) and it wi
 = Changelog ==
 
 = 1.1.0 =
-* New: opt-in image prefetch — hovering or tapping an internal link can warm up to three images (about 300 KB) from the next page, using <link rel="prefetch" as="image"> with a new Image() fallback.
+* New: opt-in image prefetch — hovering or tapping an internal link can warm up to three images from the next page, using <link rel="prefetch" as="image"> with a new Image() fallback.
 * New: Settings → Images that can be cached — lists candidate images from the newest posts, says whether the server lets each one be cached (Cache-Control), and lets you include or exclude each image. Off by default; nothing is fetched until it is switched on.
 * Respects Save-Data, slow networks and prefers-reduced-data; never cross-origin; never SVG or data: URLs; images can be excluded with data-intent-prefetch="off".
 * No new tables, no new endpoints, no analytics and no external calls on page load.
