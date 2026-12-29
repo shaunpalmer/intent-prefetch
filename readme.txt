@@ -43,14 +43,11 @@ Why this plugin is different:
 * WordPress-native. Uses the WordPress enqueue and Settings APIs, nonces and capability checks on the admin page.
 * No tracking, no telemetry, no hidden calls.
 
-What is skipped automatically:
+What it warms — and what it leaves alone:
 
-* External origins, mailto:, tel:, javascript:, data:, and pure #anchors
-* Admin, login, logout, wp-json, cron, feed and trackback URLs
-* Links with a download attribute and common binary file extensions
-* Same-page links (nothing new to warm)
-* Form submit-style links
-* Any link (or ancestor) marked data-intent-prefetch="off" or class .no-prefetch
+It warms **one** same-origin page per link a visitor shows intent on: a single GET, cached for the navigation that may follow. No prerender, no script execution, no tracking.
+
+Everything else is out of scope **by design**: external origins, mailto:/tel:, downloads and binary files, admin/login/logout, REST, cron, feeds, trackbacks, #anchors, form submits and same-page links are never prefetched. Any link can opt out on its own with data-intent-prefetch="off" (or class .no-prefetch) — never touching your theme's code.
 
 == Installation ==
 
